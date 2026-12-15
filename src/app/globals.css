@@ -1,22 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
-
 @import "tailwindcss";
 
 :root {
-  --orange:      #F97316;
-  --red:         #EF4444;
-  --amber:       #F59E0B;
-  --grad:        linear-gradient(135deg, #EF4444 0%, #F97316 50%, #F59E0B 100%);
-  --bg:          #fdfdfc;
-  --cream:       #fbfbf9;
-  --ink:         #1a1916;
-  --ink-2:       #21201c;
-  --muted:       rgba(26,25,22,0.45);
-  --muted-2:     rgba(26,25,22,0.28);
-  --border:      rgba(26,25,22,0.10);
-  --dark-bg:     #111110;
-  --dark-border: rgba(255,255,255,0.07);
-  --wordmark:    #f5f5f4;
+  --royal-blue:    #0047ff;
+  --electric-blue: #009dff;
+  --cyan:          #55efff;
+  --blue-violet:   #4338ca;
+  --charcoal:      #1e1e1e;
+  --cool-gray:     #a1a1aa;
+  --white:         #ffffff;
+  --grad:          linear-gradient(135deg, var(--royal-blue), var(--electric-blue), var(--cyan));
+  --accent:        var(--royal-blue);
+  --bg:            var(--white);
+  --cream:         #f5f6fa;
+  --ink:           var(--charcoal);
+  --ink-2:         #30303a;
+  --muted:         #565663;
+  --muted-2:       #666673;
+  --border:        rgb(30 30 30 / 12%);
+  --dark-bg:       var(--charcoal);
+  --dark-border:   rgb(255 255 255 / 16%);
   --nav-h:       68px;
   --ease:        cubic-bezier(0, 0, 0.2, 1);
 
@@ -42,7 +44,8 @@ html {
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-family: var(--font-raleway), Arial, sans-serif;
+  font-variant-numeric: lining-nums;
   font-size: 16px;
   line-height: 1.5;
   letter-spacing: -0.02em;
@@ -59,20 +62,72 @@ body {
   padding-inline: var(--page-px);
 }
 
-::selection { background: rgba(249,115,22,0.15); }
+::selection { background: var(--cyan); color: var(--charcoal); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.brand-dark {
+  --accent: var(--cyan);
+  --ink: var(--white);
+  --muted: #c9cbd7;
+  --muted-2: var(--cool-gray);
+  --border: var(--dark-border);
+  background-color: var(--dark-bg);
+  color: var(--ink);
+}
+
+.brand-logo {
+  display: block;
+  width: 120px;
+  height: auto;
+}
+
+.hero {
+  padding: calc(var(--nav-h) + clamp(52px, 7vw, 108px)) 0 clamp(56px, 7vw, 104px);
+  background-image: radial-gradient(ellipse at 96% 82%, rgb(0 71 255 / 26%), transparent 58%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 76px);
+}
+
+.hero-photo {
+  position: relative;
+  border-radius: 4px;
+  border: 1px solid var(--dark-border);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 28%);
+}
+
+.hero-photo img { display: block; width: 100%; height: auto; }
+
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--grad);
+}
+
+@media (max-width: 767px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+}
 
 /* ── TYPING CURSOR ── */
 .typing-cursor::after {
   content: '|';
   animation: blink 0.75s step-end infinite;
-  color: var(--orange);
+  color: var(--accent);
   font-weight: 300;
 }
 @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
 
 /* ── GRADIENT TEXT ── */
 .grad-text {
-  background: linear-gradient(135deg, #EF4444, #F97316 60%, #F59E0B);
+  background: var(--grad);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -84,7 +139,7 @@ body {
   position: absolute;
   top: -0.9px; right: -0.9px;
   width: 20px; height: 20px;
-  background: linear-gradient(135deg, #EF4444 0%, #F97316 50%, #F59E0B 100%);
+  background: var(--grad);
   z-index: 3;
 }
 
@@ -232,12 +287,12 @@ body {
 .fact-card { transition: border-color 240ms var(--ease), box-shadow 240ms var(--ease); }
 .fact-card:hover,
 .fact-slot.is-open .fact-card {
-  border-color: rgba(26,25,22,0.22);
-  box-shadow: 0 10px 36px rgba(26,25,22,0.08);
+  border-color: rgba(30,30,30,0.22);
+  box-shadow: 0 10px 36px rgba(30,30,30,0.08);
 }
 
 .fact-pop {
-  --fact-pop-text: rgba(26,25,22,0.66); /* darker than --muted: this is reading text, keep it above AA contrast */
+  --fact-pop-text: rgba(30,30,30,0.66); /* darker than --muted: this is reading text, keep it above AA contrast */
   position: absolute; /* against .carousel-grid, which is position:relative */
   top: 0;
   left: 0;
@@ -248,7 +303,7 @@ body {
   color: var(--ink);
   border: 0.9px solid var(--border);
   border-radius: 2px;
-  box-shadow: 0 16px 48px rgba(26,25,22,0.14), 0 2px 8px rgba(26,25,22,0.06);
+  box-shadow: 0 16px 48px rgba(30,30,30,0.14), 0 2px 8px rgba(30,30,30,0.06);
   text-align: left;
   cursor: default;
   /* closed: keep in the DOM (readable to crawlers and assistive tech) but invisible and inert */
@@ -285,14 +340,14 @@ body {
 .fact-pop-text { font-size: 12.5px; line-height: 1.55; letter-spacing: -0.01em; color: var(--fact-pop-text); }
 .fact-pop-list { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
 .fact-pop-list li { position: relative; padding-left: 14px; font-size: 12.5px; line-height: 1.5; letter-spacing: -0.01em; color: var(--fact-pop-text); }
-.fact-pop-list li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 4px; height: 4px; border-radius: 50%; background: var(--orange); }
+.fact-pop-list li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
 .fact-pop-steps { list-style: none; margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; }
 .fact-pop-steps li { font-size: 12px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
 .fact-pop-steps li:not(:last-child)::after { content: "\2192"; margin: 0 7px; font-weight: 400; color: var(--muted-2); }
 .fact-pop-acqron { margin-top: 14px; padding-top: 12px; border-top: 0.9px solid var(--border); }
-.fact-pop-label { display: block; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--orange); margin-bottom: 5px; }
+.fact-pop-label { display: block; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; }
 .fact-pop-strong { color: var(--ink-2); font-weight: 500; }
-.fact-pop-source { margin-top: 12px; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(26,25,22,0.5); }
+.fact-pop-source { margin-top: 12px; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(30,30,30,0.5); }
 
 /* Tap / keyboard affordance. Hidden for mouse users so the default card stays clean. */
 .fact-toggle {
@@ -310,7 +365,7 @@ body {
   opacity: 0;
   transition: opacity 180ms var(--ease);
 }
-.fact-toggle:focus-visible { opacity: 1; outline: 2px solid var(--orange); outline-offset: 3px; }
+.fact-toggle:focus-visible { opacity: 1; outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (hover: none) { .fact-toggle { opacity: 0.55; } }
 @media (hover: hover) { .fact-toggle:not(:focus-visible) { pointer-events: none; } }
 

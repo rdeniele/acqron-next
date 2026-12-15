@@ -41,13 +41,14 @@ export default function Nav() {
     <>
       <nav
         ref={navRef}
+        className="brand-dark"
         style={{
           position: "fixed",
           top: 0, left: 0, right: 0,
           height: "var(--nav-h)",
           zIndex: 40,
-          background: scrolled ? "rgba(253,253,252,0.92)" : "var(--bg)",
-          borderBottom: `0.9px solid ${scrolled ? "rgba(26,25,22,0.10)" : "transparent"}`,
+          backgroundColor: scrolled ? "rgb(30 30 30 / 94%)" : "var(--dark-bg)",
+          borderBottom: `0.9px solid ${scrolled ? "var(--dark-border)" : "transparent"}`,
           backdropFilter: scrolled ? "blur(20px)" : undefined,
           WebkitBackdropFilter: scrolled ? "blur(20px)" : undefined,
           transform: hidden ? "translateY(-100%)" : "translateY(0)",
@@ -67,7 +68,7 @@ export default function Nav() {
         }}>
           {/* Logo */}
           <a href="#home" style={{ display: "flex", alignItems: "center", flexShrink: 0, textDecoration: "none" }}>
-            <Image src="/acron-logo.png" alt="Acqron" width={120} height={40} style={{ objectFit: "contain", height: 36, width: "auto" }} priority />
+            <Image src="/brand/acqron-wordmark.png" alt="Acqron" width={512} height={168} className="brand-logo" loading="eager" />
           </a>
 
           {/* Center links — flex-1 so they truly center between logo and buttons */}
@@ -84,7 +85,7 @@ export default function Nav() {
 
           {/* Right buttons */}
           <div className="nav-btns" style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
-            <a href="#contact" style={blackBtn}>Work With Us</a>
+            <a href="#contact" style={navBtn}>Book a Strategy Call</a>
           </div>
 
           {/* Hamburger */}
@@ -104,8 +105,9 @@ export default function Nav() {
 
       {/* Mobile drawer */}
       <div
-        className={`drawer ${open ? "open" : ""}`}
-        style={{ position: "fixed", left: 0, right: 0, bottom: 0, top: "var(--nav-h)", zIndex: 39, display: "flex", flexDirection: "column", background: "var(--bg)", borderTop: "0.9px solid var(--border)", padding: "28px 24px 40px" }}
+        className={`drawer brand-dark ${open ? "open" : ""}`}
+        inert={!open}
+        style={{ position: "fixed", left: 0, right: 0, bottom: 0, top: "var(--nav-h)", zIndex: 39, display: "flex", flexDirection: "column", borderTop: "0.9px solid var(--border)", padding: "28px 24px 40px" }}
       >
         {[...links, { href: "#contact", label: "Contact" }].map(l => (
           <a key={l.href} href={l.href} onClick={close}
@@ -113,8 +115,8 @@ export default function Nav() {
             {l.label}
           </a>
         ))}
-        <a href="#contact" onClick={close} style={{ ...blackBtn, marginTop: 24, alignSelf: "flex-start", padding: "14px 28px", fontSize: 15 }}>
-          Work With Us
+        <a href="#contact" onClick={close} style={{ ...navBtn, marginTop: 24, alignSelf: "flex-start", padding: "14px 28px", fontSize: 15 }}>
+          Book a Strategy Call
         </a>
       </div>
 
@@ -136,7 +138,7 @@ const base: React.CSSProperties = {
   lineHeight: 1, whiteSpace: "nowrap", textDecoration: "none", cursor: "pointer",
   transition: "opacity 150ms, transform 150ms",
 };
-const blackBtn: React.CSSProperties = { ...base, background: "var(--ink-2)", color: "#fbfbf9" };
+const navBtn: React.CSSProperties = { ...base, background: "var(--royal-blue)", color: "var(--white)" };
 
 function hamLine(open: boolean, n: number): React.CSSProperties {
   const s: React.CSSProperties = { display: "block", width: 22, height: 1.5, background: "var(--ink)", borderRadius: 2, transition: "transform 250ms, opacity 250ms" };

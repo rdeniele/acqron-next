@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 export default function Intro() {
@@ -38,23 +39,19 @@ export default function Intro() {
   return (
     <div
       ref={introRef}
-      className="fixed inset-0 z-[9999] flex items-center justify-center"
-      style={{ background: "#21201c" }}
+      className="brand-dark fixed inset-0 z-[9999] flex items-center justify-center"
       aria-hidden="true"
     >
       <div
         ref={wmRef}
-        style={{
-          fontSize: 22, fontWeight: 700, letterSpacing: "-0.04em",
-          color: "#fbfbf9", opacity: 0,
-        }}
+        style={{ opacity: 0 }}
       >
-        Acq<span style={{ color: "#F97316" }}>r</span>on
+        <Image src="/brand/acqron-wordmark.png" alt="" width={512} height={168} className="brand-logo" loading="eager" />
       </div>
       <div
         ref={barRef}
         className="absolute bottom-0 left-0 h-[3px]"
-        style={{ width: 0, background: "linear-gradient(135deg,#EF4444 0%,#F97316 50%,#F59E0B 100%)" }}
+        style={{ width: 0, background: "var(--grad)" }}
       />
     </div>
   );

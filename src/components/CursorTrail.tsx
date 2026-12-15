@@ -56,12 +56,10 @@ export default function CursorTrail() {
   useEffect(() => {
     const tick = () => {
       const now = Date.now();
-      let changed = false;
       for (const [key, cell] of cellsRef.current) {
         const age = now - cell.lit;
         if (!cell.dying && age > LINGER_MS) {
           cellsRef.current.set(key, { ...cell, dying: true });
-          changed = true;
           // Remove after bounce-out animation completes (300ms)
           setTimeout(() => {
             cellsRef.current.delete(key);
@@ -99,10 +97,7 @@ export default function CursorTrail() {
         style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}
       >
         {cells.map((c) => {
-          const gx = (c.col * CELL) / window.innerWidth;
-          const r = Math.round(239 + (245 - 239) * gx);
-          const g = Math.round(68 + (158 - 68) * gx);
-          const b = Math.round(68 * (1 - gx));
+          const tint = 100 * (c.col * CELL) / window.innerWidth;
           return (
             <div
               key={`${c.col},${c.row}`}
@@ -113,7 +108,7 @@ export default function CursorTrail() {
                 top: c.row * CELL,
                 width: CELL_INNER,
                 height: CELL_INNER,
-                background: `rgb(${r},${g},${b})`,
+                background: `color-mix(in srgb, var(--royal-blue), var(--cyan) ${tint}%)`,
                 borderRadius: 3,
               }}
             />

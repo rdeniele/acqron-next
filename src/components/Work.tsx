@@ -280,7 +280,7 @@ const showMoreBtn: React.CSSProperties = {
   padding: "14px 28px", borderRadius: 9999, border: "none",
   fontSize: 15, fontWeight: 600, letterSpacing: "-0.02em",
   lineHeight: 1, whiteSpace: "nowrap", cursor: "pointer",
-  background: "rgba(26,25,22,0.07)", color: "var(--ink-2)",
+  background: "rgba(30,30,30,0.07)", color: "var(--ink-2)",
   transition: "opacity 180ms, box-shadow 250ms",
 };
 
@@ -320,14 +320,16 @@ export default function Work() {
     return () => obs.disconnect();
   }, [showAll]);
 
-  const openProject = (p: typeof projects[0]) => {
-    setActive(p);
+  const hasActiveProject = active !== null;
+  useEffect(() => {
+    if (!hasActiveProject) return;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-  };
-  const close = () => {
-    setActive(null);
-    document.body.style.overflow = "";
-  };
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [hasActiveProject]);
+
+  const openProject = (p: typeof projects[0]) => setActive(p);
+  const close = () => setActive(null);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
@@ -369,9 +371,9 @@ export default function Work() {
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(p); } }}
-                style={{ border: "0.9px solid var(--border)", borderRadius: 2, overflow: "hidden", background: "var(--cream)", cursor: "pointer", transition: "box-shadow 280ms var(--ease), transform 280ms var(--ease)", boxShadow: "0 1px 4px rgba(26,25,22,0.04)", position: "relative" }}
-                onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = "0 12px 48px rgba(26,25,22,0.10)"; el.style.transform = "translateY(-3px)"; }}
-                onMouseLeave={(e) => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = "0 1px 4px rgba(26,25,22,0.04)"; el.style.transform = "none"; }}
+                style={{ border: "0.9px solid var(--border)", borderRadius: 2, overflow: "hidden", background: "var(--cream)", cursor: "pointer", transition: "box-shadow 280ms var(--ease), transform 280ms var(--ease)", boxShadow: "0 1px 4px rgba(30,30,30,0.04)", position: "relative" }}
+                onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = "0 12px 48px rgba(30,30,30,0.10)"; el.style.transform = "translateY(-3px)"; }}
+                onMouseLeave={(e) => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = "0 1px 4px rgba(30,30,30,0.04)"; el.style.transform = "none"; }}
               >
                 {/* Image: Poetic uses 16/10 landscape — wider than tall, cinematic */}
                 <div style={{ width: "100%", aspectRatio: "16 / 10", overflow: "hidden", position: "relative" }}>
@@ -420,7 +422,7 @@ export default function Work() {
         className={`work-overlay fixed inset-0 z-[200] flex items-end ${active ? "open" : ""}`}
         aria-hidden={!active}
       >
-        <div className="absolute inset-0" style={{ background: "rgba(26,25,22,0.4)", backdropFilter: "blur(8px)" }} onClick={close} />
+        <div className="absolute inset-0" style={{ background: "rgba(30,30,30,0.4)", backdropFilter: "blur(8px)" }} onClick={close} />
         <div className="work-panel no-scrollbar relative z-10 w-full overflow-y-auto" style={{ maxHeight: "90vh", background: "var(--bg)", borderRadius: "2px 2px 0 0" }}>
           {active && (
             <>
@@ -429,7 +431,7 @@ export default function Work() {
               </button>
               <img src={active.hero} alt={active.alt ?? active.fullTitle}style={{ width: "100%", height: 320, objectFit: "cover", display: "block" }} />
               <div style={{ padding: "32px 40px 60px", maxWidth: 800, margin: "0 auto" }}>
-                <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: ".06em", textTransform: "uppercase", color: "var(--orange)", marginBottom: 10 }}>{active.cat}</div>
+                <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: ".06em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 10 }}>{active.cat}</div>
                 <h2 style={{ fontSize: "clamp(1.75rem,3vw,2.5rem)", fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1.05, marginBottom: 16, color: "var(--ink)" }}>{active.fullTitle}</h2>
                 <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--muted)", marginBottom: 28, letterSpacing: "-0.01em" }}>{active.desc}</p>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 32 }}>

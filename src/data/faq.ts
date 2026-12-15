@@ -3,7 +3,7 @@
 export const faqs = [
   {
     q: "What does Acqron do?",
-    a: "Acqron is a web design and development company in Bacolod City, Philippines. Acqron designs and builds custom websites, landing pages, web applications, client portals, dashboards, and workflow automation for real estate brokerages, law firms, and accounting practices.",
+    a: "Acqron builds websites with SEO and AEO, custom business systems, web and mobile apps, and AI automation for small businesses and startups.",
   },
   {
     q: "Where is Acqron based?",
@@ -15,15 +15,15 @@ export const faqs = [
   },
   {
     q: "What industries does Acqron serve?",
-    a: "Acqron primarily serves real estate brokerages, rental management firms, law firms, and accounting practices. Acqron also builds custom websites and internal tools for other small and medium businesses.",
+    a: "Acqron works with micro, small, and medium businesses and startups. Past work includes real estate and vacation rental businesses, and we also build systems for professional services teams.",
   },
   {
     q: "Does Acqron work with clients in the United States?",
-    a: "Yes. Acqron has built websites and software for real estate, vacation rental, and property management companies across the United States, and is expanding to serve Philippine businesses in real estate, law, and accounting.",
+    a: "Yes. Acqron serves businesses in the United States and the Philippines, including US real estate, vacation rental, and property management companies.",
   },
   {
-    q: "Does Acqron build SEO-ready websites?",
-    a: "Yes. Acqron builds websites that are fast, mobile-first, and SEO-ready, with semantic HTML, structured data, and clean metadata, so search engines and AI assistants can understand every page.",
+    q: "Does Acqron include SEO and AEO with website development?",
+    a: "Yes. Acqron includes search engine optimization (SEO) and answer engine optimization (AEO) in website projects. We use semantic HTML, structured data, and clear page metadata so search engines and AI assistants can understand the content.",
   },
   {
     q: "Does Acqron provide training and support after launch?",

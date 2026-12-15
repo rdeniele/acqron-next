@@ -155,7 +155,7 @@ export default function FactCard({ fact, gridStyle }: { fact: Fact; gridStyle?: 
         onClick={() => { if (pointerType.current !== "mouse") toggle(); }}
       >
         {large && (
-          <div style={{ position: "absolute", top: -0.9, right: -0.9, width: 20, height: 20, background: "linear-gradient(135deg,#EF4444,#F97316 50%,#F59E0B)" }} />
+          <div style={{ position: "absolute", top: -0.9, right: -0.9, width: 20, height: 20, background: "var(--grad)" }} />
         )}
         <div style={{
           fontWeight: 800,

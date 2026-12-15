@@ -56,7 +56,7 @@ export default function FAQ() {
                 >
                   {f.q}
                   <span style={{ width: 28, height: 28, borderRadius: "50%", border: "0.9px solid var(--border)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, background: open === i ? "var(--ink-2)" : "transparent", transition: "background 180ms, border-color 180ms" }}>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={open === i ? "#fbfbf9" : "var(--ink)"} strokeWidth="2" aria-hidden="true" style={{ transition: "transform 280ms var(--ease)", transform: open === i ? "rotate(45deg)" : "none" }}>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={open === i ? "var(--white)" : "var(--ink)"} strokeWidth="2" aria-hidden="true" style={{ transition: "transform 280ms var(--ease)", transform: open === i ? "rotate(45deg)" : "none" }}>
                       <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
                     </svg>
                   </span>

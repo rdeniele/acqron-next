@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import CursorTrail from "@/components/CursorTrail";
 import { faqs } from "@/data/faq";
+import { services } from "@/data/services";
+
+const raleway = localFont({
+  src: "./fonts/raleway.ttf",
+  variable: "--font-raleway",
+  weight: "100 900",
+  display: "swap",
+});
 
 const SITE = "https://www.acqron.com";
 const TITLE = "Web Design & Development Company Philippines | Acqron";
 const DESCRIPTION =
-  "Acqron is a web design and development company in Bacolod City, Philippines. Fast, SEO-ready websites, web apps, and client portals for US and PH firms.";
+  "Acqron builds websites with SEO and AEO, business systems, web and mobile apps, and AI automation for small businesses and startups in the Philippines and US.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -23,6 +32,9 @@ export const metadata: Metadata = {
     "law firm website design",
     "accounting firm website design",
     "custom software development Philippines",
+    "mobile app development Philippines",
+    "AI automation for small businesses",
+    "answer engine optimization",
     "Acqron",
   ],
   authors: [{ name: "Acqron", url: SITE }],
@@ -30,8 +42,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   openGraph: {
     title: TITLE,
-    description:
-      "Acqron designs and builds fast, SEO-ready websites, web apps, and client portals for real estate, law, and accounting firms. Working MVPs in 8 weeks. Based in Bacolod City, Philippines.",
+    description: DESCRIPTION,
+    images: [{ url: "/brand/acqron-social.png", width: 1200, height: 630, alt: "Acqron" }],
     url: SITE,
     siteName: "Acqron",
     locale: "en_PH",
@@ -40,58 +52,14 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: TITLE,
-    description:
-      "Web design and development company in Bacolod City, Philippines. Websites, web apps, and client portals for professional services firms.",
+    description: DESCRIPTION,
+    images: ["/brand/acqron-social.png"],
   },
   metadataBase: new URL(SITE),
 };
 
 const ORG_ID = `${SITE}/#organization`;
-
-const services = [
-  {
-    id: `${SITE}/#service-web-design-development`,
-    name: "Web Design & Development",
-    serviceType: "Web design and development",
-    description:
-      "Custom website design and development, landing pages, and web applications for real estate brokerages, law firms, and accounting practices, built to be fast, mobile-first, and SEO-ready.",
-  },
-  {
-    id: `${SITE}/#service-property-rental-tools`,
-    name: "Property & Rental Management Tools",
-    serviceType: "Real estate software development",
-    description:
-      "Custom software for real estate brokerages and rental management firms, including listing systems, tenant portals, lead tracking, and booking platforms.",
-  },
-  {
-    id: `${SITE}/#service-law-firm-software`,
-    name: "Law Firm Practice Software",
-    serviceType: "Law firm software development",
-    description:
-      "Practice management systems, case tracking, client intake portals, document management, and billing tools built for law firms.",
-  },
-  {
-    id: `${SITE}/#service-accounting-software`,
-    name: "Accounting & Finance Operations Software",
-    serviceType: "Accounting software development",
-    description:
-      "Financial operations tools, reconciliation systems, client dashboards, and reporting software for accounting practices.",
-  },
-  {
-    id: `${SITE}/#service-workflow-automation`,
-    name: "Workflow & Process Automation",
-    serviceType: "Workflow automation",
-    description:
-      "Custom automation systems that eliminate manual work and connect a firm's tools, data, and team.",
-  },
-  {
-    id: `${SITE}/#service-dashboards-analytics`,
-    name: "Dashboards, Reporting & Analytics",
-    serviceType: "Business dashboards and reporting",
-    description:
-      "Real-time dashboards and reporting tools that give professional services firms visibility into their operations and performance.",
-  },
-];
+const serviceId = (slug: string) => `${SITE}/#service-${slug}`;
 
 const founders = [
   { id: `${SITE}/#ron-paragoso`, name: "Ron Paragoso", jobTitle: "Founder & CEO" },
@@ -106,11 +74,10 @@ const jsonLd = {
       "@id": ORG_ID,
       name: "Acqron",
       url: SITE,
-      logo: `${SITE}/acron-logo.png`,
-      image: `${SITE}/acron-logo.png`,
+      logo: `${SITE}/brand/acqron-mark.png`,
+      image: `${SITE}/brand/acqron-mark.png`,
       email: "info@acqron.com",
-      description:
-        "Acqron is a web design and development company based in Bacolod City, Philippines. Acqron designs and builds custom websites, web applications, client portals, dashboards, and workflow automation for real estate brokerages, law firms, and accounting practices in the United States and the Philippines.",
+      description: DESCRIPTION,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Bacolod City",
@@ -125,8 +92,11 @@ const jsonLd = {
       knowsAbout: [
         "Web design",
         "Web development",
-        "Website design for professional services firms",
+        "Website design for small businesses",
         "Search engine optimization",
+        "Answer engine optimization",
+        "Mobile app development",
+        "AI automation",
         "Client portal development",
         "Real estate software",
         "Law firm practice management",
@@ -146,7 +116,7 @@ const jsonLd = {
         name: "Acqron web design, development, and software services",
         itemListElement: services.map((s) => ({
           "@type": "Offer",
-          itemOffered: { "@id": s.id },
+          itemOffered: { "@id": serviceId(s.slug) },
         })),
       },
     },
@@ -177,9 +147,9 @@ const jsonLd = {
     },
     ...services.map((s) => ({
       "@type": "Service",
-      "@id": s.id,
+      "@id": serviceId(s.slug),
       name: s.name,
-      serviceType: s.serviceType,
+      serviceType: s.name,
       description: s.description,
       provider: { "@id": ORG_ID },
       areaServed: ["Philippines", "United States"],
@@ -198,7 +168,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={raleway.variable}>
       <head>
         <script
           type="application/ld+json"

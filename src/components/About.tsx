@@ -131,19 +131,19 @@ export default function About() {
               Built in the Philippines.<br />Proven with US clients.
             </h2>
             <p className="about-reveal reveal delay-2" style={{ fontSize: 15, lineHeight: 1.7, letterSpacing: "-0.01em", color: "var(--muted)", marginBottom: 14 }}>
-              Acqron is a web design and development company in Bacolod City, Philippines. We cut our teeth building websites and software for real estate brokerages and rental management firms across the United States, companies that depend on their technology to close deals, manage properties, and serve clients every day. That experience gave us a standard most local teams haven&rsquo;t seen yet.
+              Acqron is a web design and development company in Bacolod City, Philippines. We started by building websites and software for US real estate brokerages and rental managers who rely on those tools to close deals, manage properties, and serve clients.
             </p>
             <p className="about-reveal reveal delay-3" style={{ fontSize: 15, lineHeight: 1.7, letterSpacing: "-0.01em", color: "var(--muted)", marginBottom: 24 }}>
-              Now we&rsquo;re bringing that same bar to Philippine businesses. Real estate firms, law practices, and accounting offices here are running on spreadsheets and group chats, the same way US firms were before purpose-built tools changed everything. We&rsquo;re here to close that gap.
+              Today, we work with small and medium businesses and startups in the Philippines and the United States. We build websites that help customers find you and tools that make running your business easier.
             </p>
             <div className="about-reveal reveal delay-4" style={{ display: "inline-flex", alignItems: "center", gap: 16, fontSize: 13, fontWeight: 500, color: "var(--muted)", flexWrap: "wrap" }}>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 7 }}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F97316" strokeWidth="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
                 Bacolod City, Philippines
               </span>
               <span style={{ color: "var(--border)" }}>·</span>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 7 }}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F97316" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                 Serving US &amp; PH clients
               </span>
             </div>
@@ -165,7 +165,7 @@ export default function About() {
         {/* Philippine market facts grid. Raised so hover popovers paint above the Team block below. */}
         <div className="about-reveal reveal" style={{ position: "relative", zIndex: 2 }}>
           <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--muted-2)", marginBottom: 16 }}>
-            The gap we're here to close
+            The gap we&rsquo;re here to close
           </p>
           <div
             style={{
@@ -199,7 +199,7 @@ export default function About() {
                 key={i}
                 style={{ border: `0.9px solid var(--border)`, borderStyle: t.initials ? "solid" : "dashed", borderRadius: 2, padding: "20px 16px", position: "relative", overflow: "hidden", opacity: t.initials ? 1 : 0.6, transition: "border-color 150ms" }}
               >
-                <div style={{ position: "absolute", top: -0.9, right: -0.9, width: 16, height: 16, background: "linear-gradient(135deg,#EF4444,#F97316 50%,#F59E0B)" }} />
+                <div style={{ position: "absolute", top: -0.9, right: -0.9, width: 16, height: 16, background: "var(--grad)" }} />
                 <div style={{ width: 44, height: 44, borderRadius: "50%", background: t.initials ? "var(--ink-2)" : "transparent", border: t.initials ? undefined : "1.5px dashed var(--border)", color: "var(--cream)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, marginBottom: 14, flexShrink: 0 }}>
                   {t.initials
                     ? t.initials
@@ -207,7 +207,7 @@ export default function About() {
                   }
                 </div>
                 <div style={{ fontSize: 14, fontWeight: 700, letterSpacing: "-0.02em", color: t.initials ? "var(--ink)" : "var(--muted)", marginBottom: 2 }}>{t.name}</div>
-                <div style={{ fontSize: 11, fontWeight: 600, color: "var(--orange)", letterSpacing: ".02em", marginBottom: 10 }}>{t.role}</div>
+                <div style={{ fontSize: 11, fontWeight: 600, color: "var(--accent)", letterSpacing: ".02em", marginBottom: 10 }}>{t.role}</div>
                 <p style={{ fontSize: 12, lineHeight: 1.55, letterSpacing: "-0.01em", color: "var(--muted)" }}>{t.bio}</p>
               </div>
             ))}

@@ -4,14 +4,14 @@ import { useTyping } from "@/hooks/useTyping";
 import { useWordFade } from "@/hooks/useWordFade";
 import TypedText from "@/components/TypedText";
 
-const HEADING = "Map your firm. Build the right system. Make your team self-sufficient.";
+const HEADING = "How we work together";
 const SUBTITLE = "Three phases. One partner. From first conversation to your team running it confidently.";
 
 const cards = [
   {
-    title: "We map how\nyour firm works.",
+    title: "We map how\nyour business works.",
     step: "/1",
-    desc: "Every engagement starts with deep discovery. We audit your workflows, interview your team, and identify exactly where deals, cases, or filings are slipping through the cracks, before we write a single line of code.",
+    desc: "Every engagement starts with deep discovery. We audit your workflows, interview your team, and identify where work gets delayed or duplicated before we start building.",
     mockup: "audit",
   },
   {
@@ -23,7 +23,7 @@ const cards = [
   {
     title: "We train until\nyou own it.",
     step: "/3",
-    desc: "We don't disappear after launch. We run training sessions, document every system, and stay until your whole team (agents, paralegals, or accountants) runs it confidently without needing us.",
+    desc: "We don't disappear after launch. We run training sessions, document every system, and stay until your team can run the system independently.",
     mockup: "adoption",
   },
 ];
@@ -92,7 +92,7 @@ export default function WhatWeBuild() {
           {cards.map((c, i) => (
             <div
               key={i}
-              className={`feat-reveal reveal delay-${i + 1}`}
+              className={`brand-dark feat-reveal reveal delay-${i + 1}`}
               style={{
                 background: "var(--dark-bg)",
                 border: "0.9px solid var(--dark-border)",
@@ -105,11 +105,11 @@ export default function WhatWeBuild() {
                 aspectRatio: "1 / 1",
               }}
             >
-              <div style={{ position: "absolute", top: -0.9, right: -0.9, width: 20, height: 20, background: "linear-gradient(135deg,#EF4444,#F97316 50%,#F59E0B)", zIndex: 3 }} />
+              <div style={{ position: "absolute", top: -0.9, right: -0.9, width: 20, height: 20, background: "var(--grad)", zIndex: 3 }} />
 
               {/* Header row: title + step number */}
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", padding: "clamp(16px, 1.8vw, 24px) clamp(16px, 1.8vw, 24px) 0" }}>
-                <h3 style={{ fontSize: 24, fontWeight: 700, letterSpacing: "-0.035em", lineHeight: 1.15, color: "var(--wordmark)", maxWidth: "70%", whiteSpace: "pre-line" }}>
+                <h3 style={{ fontSize: 24, fontWeight: 700, letterSpacing: "-0.035em", lineHeight: 1.15, color: "var(--white)", maxWidth: "70%", whiteSpace: "pre-line" }}>
                   {c.title}
                 </h3>
                 <span style={{ fontSize: 24, fontWeight: 700, letterSpacing: "-0.035em", color: "rgba(245,245,244,0.18)", flexShrink: 0 }}>{c.step}</span>
@@ -121,7 +121,7 @@ export default function WhatWeBuild() {
               </div>
 
               {/* Description — anchored bottom */}
-              <p style={{ fontSize: 12, lineHeight: 1.6, letterSpacing: "-0.01em", color: "rgba(245,245,244,0.5)", padding: "clamp(10px, 1vw, 14px) clamp(16px, 1.8vw, 24px) clamp(14px, 1.5vw, 20px)", borderTop: "0.9px solid var(--dark-border)" }}>
+              <p style={{ fontSize: 12, lineHeight: 1.6, letterSpacing: "-0.01em", color: "var(--muted)", padding: "clamp(10px, 1vw, 14px) clamp(16px, 1.8vw, 24px) clamp(14px, 1.5vw, 20px)", borderTop: "0.9px solid var(--dark-border)" }}>
                 {c.desc}
               </p>
             </div>
@@ -145,10 +145,10 @@ export default function WhatWeBuild() {
 function WorkflowGraph() {
   // Nodes: [id, label, x%, y%, color]
   const nodes = [
-    { id: "intake",   label: "Client Intake",    x: 50,  y: 8,  color: "#EF4444" },
-    { id: "review",   label: "Review",            x: 18,  y: 38, color: "#F97316" },
-    { id: "docs",     label: "Docs",              x: 82,  y: 38, color: "#F97316" },
-    { id: "approve",  label: "Approval",          x: 50,  y: 62, color: "#F59E0B" },
+    { id: "intake",   label: "Client Intake",    x: 50,  y: 8,  color: "var(--blue-violet)" },
+    { id: "review",   label: "Review",            x: 18,  y: 38, color: "var(--electric-blue)" },
+    { id: "docs",     label: "Docs",              x: 82,  y: 38, color: "var(--electric-blue)" },
+    { id: "approve",  label: "Approval",          x: 50,  y: 62, color: "var(--cyan)" },
     { id: "notify",   label: "Notify",            x: 18,  y: 88, color: "#16a34a" },
     { id: "close",    label: "Close",             x: 82,  y: 88, color: "#16a34a" },
   ];
@@ -174,9 +174,9 @@ function WorkflowGraph() {
         >
           <defs>
             <linearGradient id="wf-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#EF4444" />
-              <stop offset="50%" stopColor="#F97316" />
-              <stop offset="100%" stopColor="#F59E0B" />
+              <stop offset="0%" stopColor="var(--royal-blue)" />
+              <stop offset="50%" stopColor="var(--electric-blue)" />
+              <stop offset="100%" stopColor="var(--cyan)" />
             </linearGradient>
             {edges.map(([fi, ti], ei) => {
               const f = nodes[fi], t = nodes[ti];
@@ -268,14 +268,14 @@ type TGrid = (string | null)[][];
 
 // Pieces: cells relative to top-left, color
 const T_PIECES: { cells: [number, number][]; color: string }[] = [
-  { cells: [[0,0],[1,0],[2,0],[3,0]], color: "#EF4444" }, // I — fills whole row nicely
-  { cells: [[0,0],[1,0],[0,1],[1,1]], color: "#F97316" }, // O
-  { cells: [[1,0],[0,1],[1,1],[2,1]], color: "#F59E0B" }, // T
-  { cells: [[0,0],[0,1],[1,1],[2,1]], color: "#EF4444" }, // J
-  { cells: [[2,0],[0,1],[1,1],[2,1]], color: "#F97316" }, // L
-  { cells: [[0,0],[1,0],[2,0],[3,0]], color: "#F59E0B" }, // I again (bias toward row-fillers)
-  { cells: [[0,0],[1,0],[2,0],[3,0]], color: "#EF4444" }, // I again
-  { cells: [[0,0],[1,0],[0,1],[1,1]], color: "#F97316" }, // O
+  { cells: [[0,0],[1,0],[2,0],[3,0]], color: "var(--blue-violet)" }, // I — fills whole row nicely
+  { cells: [[0,0],[1,0],[0,1],[1,1]], color: "var(--electric-blue)" }, // O
+  { cells: [[1,0],[0,1],[1,1],[2,1]], color: "var(--cyan)" }, // T
+  { cells: [[0,0],[0,1],[1,1],[2,1]], color: "var(--blue-violet)" }, // J
+  { cells: [[2,0],[0,1],[1,1],[2,1]], color: "var(--electric-blue)" }, // L
+  { cells: [[0,0],[1,0],[2,0],[3,0]], color: "var(--cyan)" }, // I again (bias toward row-fillers)
+  { cells: [[0,0],[1,0],[2,0],[3,0]], color: "var(--blue-violet)" }, // I again
+  { cells: [[0,0],[1,0],[0,1],[1,1]], color: "var(--electric-blue)" }, // O
 ];
 
 // Sequence of (pieceIdx, colOffset) chosen to fill rows perfectly
@@ -540,7 +540,7 @@ function HandoffAnimation() {
 
   // Status label
   const statusLabel = isTraining ? "Acqron · Training" : "Client · Running Solo";
-  const statusColor = isTraining ? "#F97316" : "#16a34a";
+  const statusColor = isTraining ? "var(--accent)" : "#16a34a";
 
   const highlighted = (key: string) => activeKey === key ? "rgba(255,255,255,0.10)" : "transparent";
 
@@ -579,8 +579,8 @@ function HandoffAnimation() {
               { label: "New Report", key: "btn1", accent: true },
               { label: "Export",     key: "btn2", accent: false },
             ].map(b => (
-              <div key={b.key} style={{ flex: 1, padding: "6px 8px", borderRadius: 4, background: highlighted(b.key) || (b.accent ? "rgba(249,115,22,0.15)" : "rgba(255,255,255,0.05)"), border: `0.9px solid ${b.accent ? "rgba(249,115,22,0.3)" : "rgba(255,255,255,0.08)"}`, transition: "background 200ms", textAlign: "center" }}>
-                <span style={{ fontSize: 8, fontWeight: 700, color: b.accent ? "#F97316" : "rgba(255,255,255,0.5)" }}>{b.label}</span>
+              <div key={b.key} style={{ flex: 1, padding: "6px 8px", borderRadius: 4, background: highlighted(b.key) || (b.accent ? "rgba(0,71,255,0.15)" : "rgba(255,255,255,0.05)"), border: `0.9px solid ${b.accent ? "rgba(0,71,255,0.3)" : "rgba(255,255,255,0.08)"}`, transition: "background 200ms", textAlign: "center" }}>
+                <span style={{ fontSize: 8, fontWeight: 700, color: b.accent ? "var(--accent)" : "rgba(255,255,255,0.5)" }}>{b.label}</span>
               </div>
             ))}
           </div>
@@ -589,13 +589,13 @@ function HandoffAnimation() {
           <div key="bar" style={{ background: highlighted("bar"), border: "0.9px solid rgba(255,255,255,0.08)", borderRadius: 4, padding: "7px 8px", transition: "background 200ms" }}>
             <div style={{ fontSize: 7, color: "rgba(255,255,255,0.35)", fontWeight: 600, marginBottom: 5 }}>Q4 Progress</div>
             <div style={{ height: 4, borderRadius: 2, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
-              <div style={{ height: "100%", width: "72%", borderRadius: 2, background: "linear-gradient(90deg,#EF4444,#F97316,#F59E0B)" }} />
+              <div style={{ height: "100%", width: "72%", borderRadius: 2, background: "var(--grad)" }} />
             </div>
             <div style={{ fontSize: 7, color: "rgba(255,255,255,0.25)", marginTop: 3 }}>72% of target reached</div>
           </div>
 
           {/* Cursors — positioned absolutely inside main panel */}
-          {/* Training cursor (orange) */}
+          {/* Training cursor */}
           <div style={{
             position: "absolute",
             left: `${cursor.x}%`,
@@ -606,9 +606,9 @@ function HandoffAnimation() {
             zIndex: 10,
           }}>
             <svg width="14" height="18" viewBox="0 0 14 18" fill="none">
-              <path d="M1 1l11 7-5 1-3 6L1 1z" fill="#F97316" stroke="#fff" strokeWidth="0.8"/>
+              <path d="M1 1l11 7-5 1-3 6L1 1z" fill="var(--accent)" stroke="#fff" strokeWidth="0.8"/>
             </svg>
-            <div style={{ fontSize: 7, fontWeight: 700, color: "#F97316", background: "rgba(17,17,16,0.85)", padding: "2px 5px", borderRadius: 3, marginTop: 2, whiteSpace: "nowrap" }}>Acqron</div>
+            <div style={{ fontSize: 7, fontWeight: 700, color: "var(--electric-blue)", background: "rgba(30,30,30,0.85)", padding: "2px 5px", borderRadius: 3, marginTop: 2, whiteSpace: "nowrap" }}>Acqron</div>
           </div>
 
           {/* Client cursor (white) */}
@@ -624,7 +624,7 @@ function HandoffAnimation() {
             <svg width="14" height="18" viewBox="0 0 14 18" fill="none">
               <path d="M1 1l11 7-5 1-3 6L1 1z" fill="rgba(255,255,255,0.9)" stroke="rgba(255,255,255,0.4)" strokeWidth="0.8"/>
             </svg>
-            <div style={{ fontSize: 7, fontWeight: 700, color: "#fff", background: "rgba(17,17,16,0.85)", padding: "2px 5px", borderRadius: 3, marginTop: 2, whiteSpace: "nowrap" }}>Client</div>
+            <div style={{ fontSize: 7, fontWeight: 700, color: "#fff", background: "rgba(30,30,30,0.85)", padding: "2px 5px", borderRadius: 3, marginTop: 2, whiteSpace: "nowrap" }}>Client</div>
           </div>
         </div>
       </div>
@@ -644,9 +644,9 @@ function MockupCard({ type }: { type: string }) {
   const card: React.CSSProperties = { background: "#fff", borderRadius: 2, padding: 18, width: "100%", boxShadow: "0 12px 48px rgba(0,0,0,.16)" };
   const label: React.CSSProperties = { fontSize: 9, fontWeight: 700, letterSpacing: ".07em", textTransform: "uppercase", color: "#a3a39f", marginBottom: 10 };
   const bar = (w: string, bg = "#e5e5e3"): React.CSSProperties => ({ height: 7, borderRadius: 2, background: bg, marginBottom: 6, width: w });
-  const pill = (orange?: boolean): React.CSSProperties => ({ display: "inline-flex", alignItems: "center", padding: "3px 8px", borderRadius: 9999, fontSize: 9, fontWeight: 700, letterSpacing: ".05em", textTransform: "uppercase", background: orange ? "rgba(249,115,22,0.1)" : "rgba(22,163,74,0.1)", color: orange ? "#F97316" : "#16a34a" });
+  const pill = (active: boolean): React.CSSProperties => ({ display: "inline-flex", alignItems: "center", padding: "3px 8px", borderRadius: 9999, fontSize: 9, fontWeight: 700, letterSpacing: ".05em", textTransform: "uppercase", background: active ? "rgba(0,71,255,0.1)" : "rgba(22,163,74,0.1)", color: active ? "var(--royal-blue)" : "#16a34a" });
   const prog: React.CSSProperties = { height: 3, borderRadius: 2, background: "#e5e5e3", overflow: "hidden", marginTop: 8 };
-  const fill = (w: string, bg = "linear-gradient(135deg,#EF4444,#F97316 50%,#F59E0B)"): React.CSSProperties => ({ height: "100%", borderRadius: 2, background: bg, width: w });
+  const fill = (w: string, bg = "var(--grad)"): React.CSSProperties => ({ height: "100%", borderRadius: 2, background: bg, width: w });
 
   if (type === "audit") return <WorkflowGraph />;
   if (type === "sprint") return <TetrisBlocks />;
@@ -656,18 +656,18 @@ function MockupCard({ type }: { type: string }) {
     <div style={card}>
       <div style={label}>Team Adoption</div>
       {[
-        { done: true, w: "75%", tag: "Trained", orange: false },
-        { done: true, w: "60%", tag: "Trained", orange: false },
-        { done: false, w: "50%", tag: "Active", orange: true },
+        { done: true, w: "75%", tag: "Trained", active: false },
+        { done: true, w: "60%", tag: "Trained", active: false },
+        { done: false, w: "50%", tag: "Active", active: true },
       ].map((row, i) => (
         <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 7 }}>
-          <div style={{ width: 20, height: 20, borderRadius: "50%", background: row.done ? "rgba(22,163,74,.1)" : "rgba(249,115,22,.08)", border: `0.9px solid ${row.done ? "rgba(22,163,74,.25)" : "rgba(249,115,22,.25)"}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+          <div style={{ width: 20, height: 20, borderRadius: "50%", background: row.done ? "rgba(22,163,74,.1)" : "rgba(0,71,255,.08)", border: `0.9px solid ${row.done ? "rgba(22,163,74,.25)" : "rgba(0,71,255,.25)"}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
             {row.done
               ? <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="3"><polyline points="20 6 9 17 4 12" /></svg>
-              : <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#F97316" }} />}
+              : <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--accent)" }} />}
           </div>
           <div style={{ flex: 1, ...bar(row.w, row.done ? "#d1fae5" : "#e5e5e3"), marginBottom: 0 }} />
-          <span style={pill(row.orange)}>{row.tag}</span>
+          <span style={pill(row.active)}>{row.tag}</span>
         </div>
       ))}
       <div style={prog}><div style={fill("67%")} /></div>

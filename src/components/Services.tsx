@@ -3,42 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import { useTyping } from "@/hooks/useTyping";
 import { useWordFade } from "@/hooks/useWordFade";
 import TypedText from "@/components/TypedText";
+import { services } from "@/data/services";
 
-const HEADING = "Built specifically for the firms that run on trust and precision.";
-const SUBTITLE = "Real estate, law, and accounting: we know how these businesses operate, and we build accordingly.";
-
-const services = [
-  {
-    n: "01", name: "Property & Rental Management Tools",
-    desc: "Custom platforms built for real estate brokerages, property managers, and rental firms. They replace spreadsheets and generic CRMs with systems that match how you actually close deals and manage units.",
-    bullets: ["Listing & lead management portals", "Tenant & lease tracking systems", "Automated rental collection & reminders", "Agent dashboards & commission tracking"],
-  },
-  {
-    n: "02", name: "Law Firm Practice Software",
-    desc: "Internal tools and client portals for litigation, corporate, and transactional practices, built around your firm's workflows, not a vendor's idea of what a law firm should look like.",
-    bullets: ["Matter & case management systems", "Client intake & document portals", "Deadline & docket tracking tools", "Billing workflow & time-entry automation"],
-  },
-  {
-    n: "03", name: "Accounting & Finance Operations",
-    desc: "We build the internal tools that let accounting firms serve more clients without growing headcount, automating the repetitive work so your team focuses on advisory, not data entry.",
-    bullets: ["Client onboarding & data collection", "Automated reporting & reconciliation", "Engagement tracking dashboards", "Payroll & compliance workflow tools"],
-  },
-  {
-    n: "04", name: "Workflow & Process Automation",
-    desc: "We audit how your firm actually operates, find the manual friction, and replace it with automated systems your team will actually use, whether that's document generation, email follow-ups, or approval flows.",
-    bullets: ["Operations & workflow audit", "Document generation & e-signature flows", "Automated follow-up & notification systems", "Cross-tool integrations & API connections"],
-  },
-  {
-    n: "05", name: "Dashboards, Reporting & Analytics",
-    desc: "Turn raw firm data into clear, real-time decisions. We build reporting tools so principals and partners can see pipeline, capacity, and performance without waiting on a staff member to pull a spreadsheet.",
-    bullets: ["Partner & principal dashboards", "Pipeline & revenue reporting", "Client retention & activity tracking", "Custom exports & scheduled reports"],
-  },
-  {
-    n: "06", name: "Website & Landing Pages",
-    desc: "High-converting websites and landing pages built specifically for real estate brokerages, law firms, and accounting practices, designed to build trust, generate leads, and reflect the professionalism your clients expect.",
-    bullets: ["Brokerage & firm marketing sites", "Property listing & lead capture pages", "Service pages optimized for conversions", "SEO-ready, fast, and mobile-first builds"],
-  },
-];
+const HEADING = "What we build";
+const SUBTITLE = "Websites that help customers find you, and software that helps your team do its work.";
 
 export default function Services() {
   const [open, setOpen] = useState<number | null>(null);
@@ -93,34 +61,32 @@ export default function Services() {
         {/* Accordion rows — each row has its own reveal */}
         <ul style={{ borderTop: "0.9px solid var(--border)", listStyle: "none" }}>
           {services.map((s, i) => (
-            <li key={i} className={`svc-reveal reveal delay-${Math.min(i + 1, 5)}`} style={{ borderBottom: "0.9px solid var(--border)" }}>
+            <li key={s.slug} id={`service-${s.slug}`} className={`svc-reveal reveal delay-${Math.min(i + 1, 5)}`} style={{ borderBottom: "0.9px solid var(--border)" }}>
               <button
                 onClick={() => setOpen(open === i ? null : i)}
                 aria-expanded={open === i}
+                aria-controls={`service-details-${s.slug}`}
                 style={{
                   display: "flex", alignItems: "center", justifyContent: "space-between",
                   gap: 16, padding: "24px 0", width: "100%", textAlign: "left",
                   cursor: "pointer", background: "none", border: "none", fontFamily: "inherit",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: "var(--muted-2)", width: 22, flexShrink: 0, letterSpacing: "-0.01em" }}>{s.n}</span>
-                  <span style={{ fontSize: "clamp(1.125rem,1.8vw,1.75rem)", fontWeight: 700, letterSpacing: "-0.04em", color: "var(--ink)" }}>{s.name}</span>
-                </div>
+                <span style={{ fontSize: "clamp(1.125rem,1.8vw,1.75rem)", fontWeight: 700, letterSpacing: "-0.04em", color: "var(--ink)" }}>{s.name}</span>
                 <div style={{ width: 28, height: 28, borderRadius: "50%", border: "0.9px solid var(--border)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, background: open === i ? "var(--ink-2)" : "transparent", transition: "background 180ms, border-color 180ms" }}>
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={open === i ? "#fbfbf9" : "var(--ink)"} strokeWidth="2" style={{ transition: "transform 280ms var(--ease)", transform: open === i ? "rotate(45deg)" : "none" }}>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={open === i ? "var(--white)" : "var(--ink)"} strokeWidth="2" aria-hidden="true" style={{ transition: "transform 280ms var(--ease)", transform: open === i ? "rotate(45deg)" : "none" }}>
                     <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
                   </svg>
                 </div>
               </button>
-              <div className={`svc-panel ${open === i ? "open" : ""}`}>
+              <div id={`service-details-${s.slug}`} aria-hidden={open !== i} className={`svc-panel ${open === i ? "open" : ""}`}>
                 <div className="svc-panel-inner">
-                  <div style={{ paddingBottom: 28, paddingLeft: 42, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }} className="svc-body">
-                    <p style={{ fontSize: 14, lineHeight: 1.65, letterSpacing: "-0.01em", color: "var(--muted)" }}>{s.desc}</p>
+                  <div style={{ paddingBottom: 28, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }} className="svc-body">
+                    <p style={{ fontSize: 14, lineHeight: 1.65, letterSpacing: "-0.01em", color: "var(--muted)" }}>{s.description}</p>
                     <ul style={{ display: "flex", flexDirection: "column", gap: 8, listStyle: "none" }}>
                       {s.bullets.map((b, j) => (
                         <li key={j} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13, fontWeight: 500, color: "var(--muted)", letterSpacing: "-0.01em" }}>
-                          <span style={{ width: 4, height: 4, borderRadius: "50%", background: "var(--orange)", flexShrink: 0, display: "inline-block" }} />
+                          <span style={{ width: 4, height: 4, borderRadius: "50%", background: "var(--accent)", flexShrink: 0, display: "inline-block" }} />
                           {b}
                         </li>
                       ))}
@@ -132,7 +98,7 @@ export default function Services() {
           ))}
         </ul>
       </div>
-      <style>{`@media(max-width:640px){ .svc-body { grid-template-columns:1fr !important; padding-left:0 !important; } }`}</style>
+      <style>{`@media(max-width:640px){ .svc-body { grid-template-columns:1fr !important; gap:16px !important; } }`}</style>
     </section>
   );
 }

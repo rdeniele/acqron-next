@@ -19,10 +19,10 @@ export default function Home() {
       <main>
         <Hero />
         <Stats />
-        <WhatWeBuild />
         <Services />
-        <Testimonials />
         <Work />
+        <WhatWeBuild />
+        <Testimonials />
         <About />
         <FAQ />
         <Contact />

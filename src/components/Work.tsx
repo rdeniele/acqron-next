@@ -9,6 +9,30 @@ const SUBTITLE = "Websites, platforms, and tools we've shipped across real estat
 
 const projects = [
   {
+    key: "camelback-road",
+    cat: "Real Estate · Interactive Property Tour",
+    title: "5814 E Camelback Road",
+    fullTitle: "5814 E Camelback Road: Interactive Estate Tour",
+    desc: "A property microsite for Home Team Luxury Realty that revisits a past Phoenix listing through a six-chapter, scroll-driven tour with AI-assisted visualizations and original listing photography.",
+    tags: ["Website", "Luxury Real Estate", "Interactive Tour", "Scroll Animation"],
+    img: "/work/camelback-road.webp",
+    hero: "/work/camelback-road.webp",
+    alt: "Camelback Road property tour showing the estate and Camelback Mountain at dusk",
+    link: "https://camelbackroad.vercel.app/",
+  },
+  {
+    key: "vitcola",
+    cat: "Beverage · Storefront Concept",
+    title: "VitCola",
+    fullTitle: "VitCola: Interactive Beverage Storefront Concept",
+    desc: "A storefront concept for a cola brand with a scroll-animated can, product showcases for Strength, Recovery, and Glow, and a demo shopping and checkout flow.",
+    tags: ["Website", "Storefront Concept", "Beverage", "Scroll Animation"],
+    img: "/work/vitcola.webp",
+    hero: "/work/vitcola.webp",
+    alt: "VitCola homepage showing a black and gold can against a wave of cola",
+    link: "https://vitcola-store.vercel.app/",
+  },
+  {
     key: "rise-collective",
     cat: "Real Estate · Multi-Brand Portfolio",
     title: "Rise Collective",
